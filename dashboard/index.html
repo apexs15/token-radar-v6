@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — radar-6</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>TOKEN RADAR <span class="ver">radar-6</span></h1>
+    <p class="sub">Pre-token protocols, ranked by implied launch value = fitted size value &times; launch odds.</p>
+    <p class="meta" id="meta">Loading the snapshot…</p>
+  </div>
+  <div class="top-right">
+    <button id="themeBtn" type="button">Dark / Light</button>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<details class="method">
+  <summary>How the radar works — the model, the evidence, and what was dropped</summary>
+  <div id="methodBody"></div>
+</details>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="protocol, category, chain…"></label>
+  <label>Category <select id="catF"><option value="">All</option></select></label>
+  <label>Chain <select id="chainF"><option value="">All</option></select></label>
+  <label>Verdict <select id="verF"><option value="">All</option><option>FARM</option><option>WATCH</option><option>SKIP</option></select></label>
+  <label>Sort <select id="sortF">
+    <option value="rank">Rank (implied value)</option>
+    <option value="tvl">TVL</option>
+    <option value="odds">Launch odds</option>
+    <option value="breakeven">Break-even cost</option>
+    <option value="age">Age</option>
+  </select></label>
+  <label class="check"><input id="preOnly" type="checkbox" checked> Pre-token only</label>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>Chain</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Size value</th><th class="num">Odds</th>
+        <th class="num">Implied value</th><th class="num">P10–P90</th><th class="num">Rank range</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+
+<section id="detail" class="detail" hidden>
+  <h2 id="dName"></h2>
+  <p class="dmeta" id="dMeta"></p>
+  <div class="dgrid" id="dGrid"></div>
+  <h3>Farm plan — nine steps, costed</h3>
+  <ol id="dSteps"></ol>
+  <p class="dnote">No token is announced for this protocol. Farming is speculative: a position can end up worth the yield alone.</p>
+</section>
+
+<section class="live">
+  <h2>Already trading — the market's own values, never mixed into the board</h2>
+  <p class="sub">The 24 largest token-bearing protocols by market cap. They are the size curve's training set.</p>
+  <table>
+    <thead><tr><th>Protocol</th><th>Category</th><th>Chain</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Source: <span id="src"></span>. The snapshot carries no ranking, no implied value and no farm plan — deriving them is this radar's work. Values are the model's own claim, never make.fun's. Model radar-6.</p>
+</footer>
+
+<script src="zdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
